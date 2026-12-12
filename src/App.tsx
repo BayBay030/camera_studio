@@ -1100,30 +1100,63 @@ export default function App() {
       </main>
 
       {/* Clean Minimal Footer */}
-      <footer className="border-t border-zinc-200 py-8 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-600">
-          <div>
-            FrameCraft 鏡頭咒語庫 · 日系雜誌攝影棚筆記與電影感提示詞整理
+      <footer className="bg-[#ffb3ca] text-zinc-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+          {/* Left: tagline + declaration */}
+          <div className="max-w-xl space-y-3">
+            <p className="font-display text-lg font-bold tracking-tight">FrameCraft 鏡頭咒語庫</p>
+            <p className="text-sm leading-relaxed text-zinc-800">讓每一個創作更輕鬆。</p>
+            <p className="text-xs leading-relaxed text-zinc-800/80">
+              聲明：本站範例圖皆為 AI 生成示意；文中提及的導演、電影、鏡頭與器材名稱僅作風格描述參考，與其權利人無隸屬或合作關係。咒語為整理與實測筆記，生成結果依各模型而異。
+            </p>
+            <p className="text-xs text-zinc-800/80">
+              © 2026 BayBay 版權所有 · 2026 (c) All Rights Reserved
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-            <a href="#camera-basics" className="hover:text-zinc-900 transition-colors">
-              鏡位基礎
+
+          {/* Right: contact + promo */}
+          <div className="flex flex-col md:items-end gap-3 text-sm font-semibold">
+            <a
+              href="https://www.instagram.com/blahbay____"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:underline underline-offset-4"
+            >
+              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+              </svg>
+              @blahbay____
             </a>
-            <a href="#focal-lab" className="hover:text-zinc-900 transition-colors">
-              焦段實測
+            <a
+              href="mailto:brenda.suitcase@gmail.com"
+              className="inline-flex items-center gap-2 hover:underline underline-offset-4"
+            >
+              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 4h16v16H4z" />
+                <path d="m22 6-10 7L2 6" />
+              </svg>
+              brenda.suitcase@gmail.com
             </a>
-            <a href="#library" className="hover:text-zinc-900 transition-colors">
-              咒語清單
+            <a
+              href="https://bay-design-tools.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-1 px-4 py-2 rounded-lg bg-zinc-900 text-white text-xs hover:bg-zinc-800 transition-colors"
+            >
+              更多創作小工具 · Bay Design Tools
             </a>
-            <a href="#composer" className="hover:text-zinc-900 transition-colors">
-              組合工作台
-            </a>
-            <a href="#presets" className="hover:text-zinc-900 transition-colors">
-              風格套組
-            </a>
-            <a href="#top" className="hover:text-zinc-900 transition-colors">
-              回到頂部
-            </a>
+          </div>
+        </div>
+        <div className="border-t border-zinc-900/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8 py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-800">
+            <a href="#camera-basics" className="hover:underline underline-offset-4">鏡位基礎</a>
+            <a href="#focal-lab" className="hover:underline underline-offset-4">焦段實測</a>
+            <a href="#library" className="hover:underline underline-offset-4">咒語清單</a>
+            <a href="#composer" className="hover:underline underline-offset-4">組合工作台</a>
+            <a href="#presets" className="hover:underline underline-offset-4">風格套組</a>
+            <a href="#top" className="hover:underline underline-offset-4">回到頂部</a>
           </div>
         </div>
       </footer>
