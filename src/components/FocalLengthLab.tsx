@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { FlapNumber } from './FlapNumber';
 import {
   FOCAL_COMPARISONS,
   FocalComparisonItem,
@@ -137,9 +138,12 @@ export function FocalLengthLab({
             <div className="text-[11px] font-mono tracking-widest text-amber-400 uppercase mb-2">
               OPTICAL CALIBRATION BENCH · FULL-WIDTH BAY (3X3)
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              02. 鏡頭焦段實測對照（BAY 3X3 攝影棚實驗）
-            </h2>
+            <div className="flex items-center gap-4 sm:gap-6">
+              <FlapNumber value="02" tone="dark" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                <span className="sr-only">02. </span>鏡頭焦段實測對照（BAY 3X3 攝影棚實驗）
+              </h2>
+            </div>
             <p className="text-sm text-zinc-400 mt-2 max-w-2xl">
               同一位模特兒與單色「BAY (3X3)」霓虹燈牌，轉動下方焦距刻度環即時切換焦段，觀察透視擴張、背景壓縮與散景變化。
             </p>

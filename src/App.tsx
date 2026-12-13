@@ -24,6 +24,7 @@ import {
   ComposerItem,
 } from './components/ComposerDrawer';
 import { CopyButton } from './components/CopyButton';
+import { FlapNumber } from './components/FlapNumber';
 import { FocalLengthLab } from './components/FocalLengthLab';
 import { HighTensionShowcase } from './components/HighTensionShowcase';
 import { LeftAnchorNav } from './components/LeftAnchorNav';
@@ -514,9 +515,12 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-                  03. 鏡頭專用咒語詳細清單
-                </h2>
+                <div className="flex items-center gap-4 sm:gap-6">
+                  <FlapNumber value="03" tone="light" />
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                    <span className="sr-only">03. </span>鏡頭專用咒語詳細清單
+                  </h2>
+                </div>
                 <p className="text-sm text-zinc-600 mt-2">
                   鏡頭焦段與機位優先置頂；英文詞條可直接複製貼至 Midjourney、Runway、Kling、Sora 或 Flux，建議多組疊加使用。
                 </p>
@@ -769,9 +773,12 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-                  04. 咒語自由組合工作台
-                </h2>
+                <div className="flex items-center gap-4 sm:gap-6">
+                  <FlapNumber value="04" tone="light" />
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                    <span className="sr-only">04. </span>咒語自由組合工作台
+                  </h2>
+                </div>
                 <p className="text-sm text-zinc-600 mt-2 max-w-2xl">
                   預設依「Shot Size 景別 → Camera Angle → 鏡頭焦段 → 運鏡機位 → 底片與光影風格」排序串接，填上主體即可一鍵複製完整咒語。
                 </p>
@@ -944,9 +951,12 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-                  05. 導演與 MV 風格預設套組
-                </h2>
+                <div className="flex items-center gap-4 sm:gap-6">
+                  <FlapNumber value="05" tone="light" />
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                    <span className="sr-only">05. </span>導演與 MV 風格預設套組
+                  </h2>
+                </div>
                 <p className="text-sm text-zinc-600 mt-2 max-w-2xl">
                   風格套組整理於鏡頭清單之後；不想逐項挑選時，可直接參考以下實拍質感樣張並一鍵複製整組調校配方。
                 </p>
@@ -1064,9 +1074,12 @@ export default function App() {
         <section id="guide" className="scroll-mt-16 py-16 bg-[#F5F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
             <div className="mb-10">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-                06. 攝影棚筆記・咒語黃金結構公式
-              </h2>
+              <div className="flex items-center gap-4 sm:gap-6">
+                <FlapNumber value="06" tone="light" />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                  <span className="sr-only">06. </span>攝影棚筆記・咒語黃金結構公式
+                </h2>
+              </div>
               <p className="text-sm text-zinc-600 mt-2 max-w-2xl">
                 少用空洞的「8k, masterpiece」，改用真實攝影機、焦段與物理光源語言，能讓生成影像與分鏡參考精準度倍增。
               </p>

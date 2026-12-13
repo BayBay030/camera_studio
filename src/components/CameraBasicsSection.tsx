@@ -10,6 +10,7 @@ import {
 } from '../data/cameraPrompts';
 import { ComposerItem } from './ComposerDrawer';
 import { CopyButton } from './CopyButton';
+import { FlapNumber } from './FlapNumber';
 
 interface CameraBasicsSectionProps {
   composerIds: string[];
@@ -86,9 +87,12 @@ export function CameraBasicsSection({
             <p className="text-xs font-mono font-medium text-[#9C4B1F] mb-2">
               FOUNDATIONAL CAMERA WORK · 鏡位基礎優先原則
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-              01. 鏡位基礎區：Shot Size 景別 × Camera Angle
-            </h2>
+            <div className="flex items-center gap-4 sm:gap-6">
+              <FlapNumber value="01" tone="light" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
+                <span className="sr-only">01. </span>鏡位基礎區：Shot Size 景別 × Camera Angle
+              </h2>
+            </div>
             <p className="text-sm text-zinc-600 mt-2 max-w-2xl leading-relaxed">
               先決定「人物佔畫面的比例（景別）」與「攝影機架設的高低方位（角度）」，再挑選鏡頭焦段與風格調色，才能精準掌控分鏡語言。點擊任意圖片皆可放大對照。
             </p>
