@@ -78,3 +78,30 @@ export function useScrollReveal() {
     };
   }, []);
 }
+
+/** 滑鼠聚光：把游標位置寫成 CSS 變數，供各區段的光使用（觸控裝置與減少動態者略過） */
+export function usePointerLight() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const root = document.documentElement;
+    let raf = 0;
+    let x = 0;
+    let y = 0;
+    const onMove = (e: PointerEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        root.style.setProperty('--mx', `${x}px`);
+        root.style.setProperty('--my', `${y}px`);
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+}

@@ -29,7 +29,7 @@ import { HighTensionShowcase } from './components/HighTensionShowcase';
 import { LeftAnchorNav } from './components/LeftAnchorNav';
 import { PresetLightbox } from './components/PresetLightbox';
 import { PromptRefModal } from './components/PromptRefModal';
-import { ScrollProgress, useScrollReveal } from './components/ScrollMotion';
+import { ScrollProgress, usePointerLight, useScrollReveal } from './components/ScrollMotion';
 import { PromptVisualRef } from './components/PromptVisualRef';
 import {
   CAMERA_PROMPTS,
@@ -124,6 +124,7 @@ export default function App() {
   const [aspectSuffix, setAspectSuffix] = useState<AspectRatioOption>('none');
   const [composerOpen, setComposerOpen] = useState(false);
   useScrollReveal();
+  usePointerLight();
   const { scrollY } = useScroll();
   const heroBgY = useTransform(scrollY, [0, 700], [0, 110]);
   const [lightboxPreset, setLightboxPreset] = useState<StylePreset | null>(null);
