@@ -725,6 +725,30 @@ export const CAMERA_PROMPTS: CameraPromptItem[] = [
     specTag: 'FG Bokeh',
     pairingTipZh: '搭配 85mm 大光圈或偷窺視角使用，畫面立刻多一層立體空間感',
   },
+  {
+    id: 'fx-dappled-shadow-light',
+    category: 'mvfx',
+    categoryLabel: 'MV 特效',
+    useCases: ['photography', 'mv', 'cinema'],
+    useCaseLabel: '攝影 / MV / 電影',
+    titleZh: '斑駁樹影光斑（Dappled Light）',
+    descZh: '午後陽光穿過樹葉，在淺色牆面落下柔軟、微過曝的光斑與葉影，畫面乾淨、呼吸感強，帶有日系清晨與靜謐午後的氣息。',
+    promptEn: 'soft dappled sunlight and blurred tree leaf shadows on a pale plaster wall, gentle overexposed highlights, airy high-key atmosphere, delicate natural light play, minimal clean backdrop',
+    specTag: 'Dappled Light',
+    pairingTipZh: '日系人像、產品靜物、清晨午後氛圍短片或需要乾淨留白的背景畫面',
+  },
+  {
+    id: 'fx-iridescent-prism-flare',
+    category: 'mvfx',
+    categoryLabel: 'MV 特效',
+    useCases: ['mv', 'photography'],
+    useCaseLabel: 'MV / 攝影',
+    titleZh: '彩虹稜鏡光斑覆蓋（Iridescent Prism Flare）',
+    descZh: '白色紙牆上飄散的彩虹色稜鏡光斑與細碎色散亮片，混著柔和陰影，像手持水晶打出的夢幻光影，適合疊在畫面上增添光感。',
+    promptEn: 'iridescent rainbow prism light flares scattered across a white textured paper wall, soft chromatic dispersion shards, pastel holographic glow, delicate soft shadows, dreamy light leak overlay',
+    specTag: 'Prism Flare',
+    pairingTipZh: '夢幻流行 MV、婚紗寫真、飾品與香氛廣告，也可當作疊圖光效素材',
+  },
 ];
 
 export const FORMULA_TEMPLATES: FormulaTemplate[] = [

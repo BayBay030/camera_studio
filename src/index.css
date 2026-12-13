@@ -109,12 +109,13 @@ main > section:first-child::after {
     linear-gradient(135deg, #211b20, #17181d 55%, #281b15);
 }
 
-/* 03 窗光：斜向光條 */
+/* 03 窗光：葉影光斑照片 */
 #library {
   background:
     radial-gradient(480px circle at var(--mx) var(--my), rgba(255, 232, 180, 0.4), transparent 65%) fixed,
-    repeating-linear-gradient(115deg, rgba(255, 238, 196, 0) 0 70px, rgba(255, 236, 190, 0.34) 70px 150px) fixed,
-    #ffffff;
+    linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)) fixed,
+    url('/assets/leaf-shadow-light.jpg') center / cover fixed,
+    #f1f2f3;
 }
 
 /* 04 檯燈：金色暖光從右下打來 */
