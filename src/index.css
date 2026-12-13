@@ -215,7 +215,7 @@ main > section#camera-basics::before {
 }
 /* 01 提早接上來：疊進相機區的後段 */
 .cam-stack + .cam-layer + section {
-  margin-top: -76vh;
+  margin-top: -92vh;
 }
 .cam-stage {
   position: sticky;

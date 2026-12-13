@@ -132,7 +132,7 @@ export function FocalLengthLab({
       </div>
 
       {/* Full-Bleed Header Bar */}
-      <div className="relative z-10 w-full px-4 sm:px-8 lg:pl-[116px] lg:pr-12">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:pl-[max(116px,calc((100vw-1400px)/2))] lg:pr-[max(48px,calc((100vw-1400px)/2))]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-white/10">
           <div>
             <div className="text-[11px] font-mono tracking-widest text-amber-400 uppercase mb-2">
@@ -220,7 +220,7 @@ export function FocalLengthLab({
       {viewMode === 'interactive' ? (
         <div className="relative z-10 w-full mt-7">
           {/* Full-Bleed Cinema Lens Barrel Focal Ring Selector */}
-          <div className="w-full bg-black/25 backdrop-blur-sm border-y border-white/10 px-4 sm:px-8 lg:pl-[116px] lg:pr-12 py-5">
+          <div className="w-full bg-black/25 backdrop-blur-sm border-y border-white/10 px-4 sm:px-8 lg:pl-[max(116px,calc((100vw-1400px)/2))] lg:pr-[max(48px,calc((100vw-1400px)/2))] py-5">
             <div className="flex flex-col gap-4">
               {/* Top Rail: Calibration Readout & Prev/Next Stepper */}
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -337,7 +337,7 @@ export function FocalLengthLab({
           </div>
 
           {/* Main Full-Bleed Workbench: 2/3 Large Preview Monitor + Compact 1/3 Right Controls & Mini Filmstrip */}
-          <div className="w-full px-4 sm:px-8 lg:pl-[116px] lg:pr-12 pt-8">
+          <div className="w-full px-4 sm:px-8 lg:pl-[max(116px,calc((100vw-1400px)/2))] lg:pr-[max(48px,calc((100vw-1400px)/2))] pt-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left (2/3 width): Large Precision Viewfinder Monitor */}
               <div className="lg:col-span-8">
@@ -572,7 +572,7 @@ export function FocalLengthLab({
         </div>
       ) : (
         /* Full-Bleed 5-Column Side-by-Side Contact Strip (Compact Cards) */
-        <div className="relative z-10 w-full px-4 sm:px-8 lg:pl-[116px] lg:pr-12 mt-8">
+        <div className="relative z-10 w-full px-4 sm:px-8 lg:pl-[max(116px,calc((100vw-1400px)/2))] lg:pr-[max(48px,calc((100vw-1400px)/2))] mt-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
             {FOCAL_COMPARISONS.map((item) => {
               const added = composerIds.includes(item.composerPromptId);
