@@ -751,6 +751,61 @@ export const CAMERA_PROMPTS: CameraPromptItem[] = [
   },
 ];
 
+export interface MovementKnowledge {
+  id: string;
+  nameEn: string;
+  nameZh: string;
+  axisZh: string;
+  descZh: string;
+  promptEn: string;
+}
+
+export const MOVEMENT_DIAGRAM_PATH = '/src/assets/images/camera_movements_diagram.jpg';
+
+/** Dolly（前後推軌）已收錄於咒語清單「緩慢軌道推進」，Dutch Angle 為靜態傾斜構圖，這裡不重複 */
+export const MOVEMENT_KNOWLEDGE: MovementKnowledge[] = [
+  {
+    id: 'know-truck',
+    nameEn: 'Truck',
+    nameZh: '橫移',
+    axisZh: '機身左右平移',
+    descZh: '整台攝影機沿著與被攝者平行的方向左右移動，前景與背景錯位產生視差，常用於跟拍行走的人物或沿著街景橫向展開。',
+    promptEn: 'smooth lateral truck shot, camera sliding sideways parallel to the subject, strong foreground and background parallax, steady rail motion',
+  },
+  {
+    id: 'know-pedestal',
+    nameEn: 'Pedestal',
+    nameZh: '升降',
+    axisZh: '機身垂直升降',
+    descZh: '攝影機本身垂直升高或降低、鏡頭角度保持不變，用來從腰際升到視線高度，或不改變構圖地揭露畫面上方與下方的空間。',
+    promptEn: 'pedestal up, camera rising vertically on a column while keeping a level horizon, smooth controlled lift revealing the space above',
+  },
+  {
+    id: 'know-pan',
+    nameEn: 'Pan',
+    nameZh: '水平搖攝',
+    axisZh: '機身不動，鏡頭左右轉',
+    descZh: '攝影機固定在原地，像轉頭一樣左右旋轉，用於從一個人看向另一個人，或在原地展開環境全景。',
+    promptEn: 'slow horizontal pan from left to right, camera pivoting on a fixed tripod head, gradually revealing the environment',
+  },
+  {
+    id: 'know-tilt',
+    nameEn: 'Tilt',
+    nameZh: '垂直搖攝（俯仰）',
+    axisZh: '機身不動，鏡頭上下轉',
+    descZh: '攝影機固定在原地，鏡頭向上或向下點頭，從腳尖掃到臉，或從天際線垂到地面，常用來展現人物與建築的尺度。',
+    promptEn: 'slow tilt up from boots to face, camera pivoting vertically on a fixed tripod head, revealing full body scale and stature',
+  },
+  {
+    id: 'know-roll',
+    nameEn: 'Roll',
+    nameZh: '滾轉',
+    axisZh: '以鏡頭光軸為中心旋轉',
+    descZh: '攝影機繞著鏡頭前方的軸線順時針或逆時針旋轉，畫面的地平線會跟著轉動，帶來失衡、迷幻與夢境般的轉場感。',
+    promptEn: 'camera roll rotating clockwise around the lens axis, spinning horizon line, disorienting dreamlike twist, continuous smooth rotation',
+  },
+];
+
 export const FORMULA_TEMPLATES: FormulaTemplate[] = [
   {
     id: 'formula-mv',

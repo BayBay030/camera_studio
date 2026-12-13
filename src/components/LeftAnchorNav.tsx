@@ -43,6 +43,7 @@ const NAV_SECTIONS: AnchorSection[] = [
   { id: 'composer', code: '04', label: '組合' },
   { id: 'presets', code: '05', label: '風格' },
   { id: 'guide', code: '06', label: '公式' },
+  { id: 'movements', code: '07', label: '運鏡' },
 ];
 
 interface LeftAnchorNavProps {
@@ -91,7 +92,7 @@ export function LeftAnchorNav({
       }
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-        currentParent = 'guide';
+        currentParent = 'movements';
         currentChild = null;
       }
 
