@@ -9,3 +9,6 @@ coverage/
 
 # AI Studio working files (contain third-party material)
 .aistudio/
+
+# 原始素材（未壓縮原圖，不上傳）
+_原始素材/

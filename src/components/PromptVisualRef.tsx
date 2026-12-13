@@ -71,6 +71,8 @@ interface VisualConfig {
     | 'soft-defocus'
     | 'foreground-blur';
   caption: string;
+  /** 圖片接近 4:3 時，卡片改用 4:3 框，避免上下被裁掉 */
+  aspect43?: boolean;
 }
 
 const VISUAL_MAP: Record<string, VisualConfig> = {
@@ -173,11 +175,11 @@ const VISUAL_MAP: Record<string, VisualConfig> = {
     overlayType: 'low-angle',
     caption: '低角度仰拍 · 強化人物氣場',
   },
-  'mov-truck': { src: IMG.movTruck, caption: 'Truck 橫移 · 機身左右平移' },
-  'mov-pedestal': { src: IMG.movPedestal, caption: 'Pedestal 升降 · 機身垂直升降' },
-  'mov-pan': { src: IMG.movPan, caption: 'Pan 水平搖攝 · 機身不動鏡頭左右轉' },
-  'mov-tilt-vertical': { src: IMG.movTilt, caption: 'Tilt 垂直搖攝 · 機身不動鏡頭上下轉' },
-  'mov-roll': { src: IMG.movRoll, caption: 'Roll 滾轉 · 繞鏡頭光軸旋轉' },
+  'mov-truck': { src: IMG.movTruck, aspect43: true, caption: 'Truck 橫移 · 機身左右平移' },
+  'mov-pedestal': { src: IMG.movPedestal, aspect43: true, caption: 'Pedestal 升降 · 機身垂直升降' },
+  'mov-pan': { src: IMG.movPan, aspect43: true, caption: 'Pan 水平搖攝 · 機身不動鏡頭左右轉' },
+  'mov-tilt-vertical': { src: IMG.movTilt, aspect43: true, caption: 'Tilt 垂直搖攝 · 機身不動鏡頭上下轉' },
+  'mov-roll': { src: IMG.movRoll, aspect43: true, caption: 'Roll 滾轉 · 繞鏡頭光軸旋轉' },
   'light-bokeh-spots': { src: IMG.bokehSpots, caption: '柔焦圓形光斑 · 疊合散景與暖色漏光' },
   'mov-slow-dolly-in': {
     src: IMG.bay50,
@@ -378,7 +380,7 @@ export function PromptVisualRef({ item, onInspect, expanded = false }: PromptVis
       onClick={onInspect}
       aria-label={`放大預覽 ${item.titleZh} 視覺參考`}
       className={`group relative w-full bg-zinc-900 rounded-xl overflow-hidden border border-zinc-200 block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
-        usePortraitModalFit ? 'h-[52vh] max-h-[520px]' : 'aspect-[16/9]'
+        usePortraitModalFit ? 'h-[52vh] max-h-[520px]' : cfg.aspect43 ? 'aspect-[4/3]' : 'aspect-[16/9]'
       }`}
     >
       {/* Special Pure Schematic: 90° Bird's-Eye Top-Down */}
