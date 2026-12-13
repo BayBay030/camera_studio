@@ -802,7 +802,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="composer-frame grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left: Subject Input & Selected Chips */}
               <div className="lg:col-span-6 bg-[#FAFAFA] border border-zinc-200 rounded-2xl p-6 space-y-5">
                 <div>

@@ -118,12 +118,31 @@ main > section:first-child::after {
     #f1f2f3;
 }
 
-/* 04 檯燈：金色暖光從右下打來 */
+/* 04 檯燈：柔和暖白 + 右下一抹金光（降低飽和，配相片框） */
 #composer {
   background:
-    radial-gradient(500px circle at var(--mx) var(--my), rgba(255, 214, 120, 0.42), transparent 65%) fixed,
-    radial-gradient(1000px 700px at 100% 100%, rgba(232, 184, 74, 0.34), transparent 70%) fixed,
-    linear-gradient(180deg, #f8f1e0, #f3e9d0);
+    radial-gradient(500px circle at var(--mx) var(--my), rgba(255, 226, 160, 0.3), transparent 65%) fixed,
+    radial-gradient(1000px 700px at 100% 100%, rgba(232, 184, 74, 0.2), transparent 70%) fixed,
+    linear-gradient(180deg, #f8f5ee, #f1ebdf);
+}
+
+/* 04 工作台：舊相片框墊在下面 */
+.composer-frame {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 16px 34px;
+  border-image: url('/assets/photo-frame.png') 22 50 22 49 / 16px 34px 16px 34px stretch;
+  padding: 22px 18px;
+  background: rgba(255, 252, 245, 0.78);
+  background-clip: padding-box;
+  filter: drop-shadow(0 18px 28px rgba(80, 52, 20, 0.18));
+}
+@media (max-width: 1023px) {
+  .composer-frame {
+    border-width: 12px 20px;
+    border-image-width: 12px 20px;
+    padding: 14px 10px;
+  }
 }
 
 /* 05 側光：左側咖啡色邊緣光 */
