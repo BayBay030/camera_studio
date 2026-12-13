@@ -15,6 +15,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { CameraBasicsSection } from './components/CameraBasicsSection';
 import {
@@ -28,6 +29,7 @@ import { HighTensionShowcase } from './components/HighTensionShowcase';
 import { LeftAnchorNav } from './components/LeftAnchorNav';
 import { PresetLightbox } from './components/PresetLightbox';
 import { PromptRefModal } from './components/PromptRefModal';
+import { ScrollProgress, useScrollReveal } from './components/ScrollMotion';
 import { PromptVisualRef } from './components/PromptVisualRef';
 import {
   CAMERA_PROMPTS,
@@ -121,6 +123,9 @@ export default function App() {
 
   const [aspectSuffix, setAspectSuffix] = useState<AspectRatioOption>('none');
   const [composerOpen, setComposerOpen] = useState(false);
+  useScrollReveal();
+  const { scrollY } = useScroll();
+  const heroBgY = useTransform(scrollY, [0, 700], [0, 110]);
   const [lightboxPreset, setLightboxPreset] = useState<StylePreset | null>(null);
   const [inspectPromptItem, setInspectPromptItem] = useState<CameraPromptItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -305,6 +310,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#FAFAFA] text-zinc-900 flex flex-col">
+      <ScrollProgress />
       {/* Top Bar Contract: 3-zone, 1-row, gap-8 */}
       <header className="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-zinc-200">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
@@ -375,7 +381,11 @@ export default function App() {
       <main className="flex-1">
         {/* Hero Split-Screen: Clean Japanese Editorial Studio Aesthetic + Full-Width Ambient Light Video */}
         <section className="relative overflow-hidden bg-[#F3F3F5] border-b border-zinc-200">
-          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <motion.div
+            style={{ y: heroBgY, scale: 1.18 }}
+            className="absolute inset-0 pointer-events-none overflow-hidden will-change-transform"
+            aria-hidden="true"
+          >
             <video
               src="/assets/aistudio/69087-529804950_medium_30264786.mp4"
               autoPlay
@@ -385,7 +395,7 @@ export default function App() {
               className="w-full h-full object-cover opacity-50 brightness-95 contrast-110"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/50 to-white/80" />
-          </div>
+          </motion.div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8 py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
