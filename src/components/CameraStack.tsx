@@ -55,8 +55,9 @@ function CameraItem({
   /** 堆中心相對畫面中心的垂直位移（px）：從第一屏下緣的灰色區升到畫面中間 */
   heapOffset: MotionValue<number>;
 }) {
-  const start = 0.1 + cam.order * 0.065;
-  const end = Math.min(0.98, start + 0.3);
+  // 節奏壓短：約 3/4 的釘住距離內就全部到位，01 區才能早點接上
+  const start = 0.04 + cam.order * 0.05;
+  const end = start + 0.26;
   const spread = (p: number) => easeInOut(clamp01((p - start) / (end - start)));
 
   const x = useTransform(progress, (p) => {

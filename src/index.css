@@ -191,8 +191,31 @@ main > section:first-child::after {
 /* 相機散落 → 兩側常駐（components/CameraStack.tsx） */
 .cam-stack {
   height: 190vh;
-  /* 上緣是首頁下方那塊冷灰，下緣與 01 區的底色接上 */
-  background: linear-gradient(180deg, #e9ecf0, #f4f5f7);
+  /* 與首頁同一塊底色（#F3F3F5），下緣與 01 區的底色接上；不畫分隔線 */
+  background: linear-gradient(180deg, #f3f3f5, #f4f5f7);
+}
+/* 首頁下緣淡出成同一底色，並去掉首頁底線、相機區與 01 區頂端的發光細線 */
+main > section:first-child {
+  border-bottom-width: 0;
+}
+main > section:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(243, 243, 245, 0), #f3f3f5);
+}
+main > section.cam-stack::before,
+main > section#camera-basics::before {
+  display: none;
+}
+/* 01 提早接上來：疊進相機區的後段 */
+.cam-stack + .cam-layer + section {
+  margin-top: -62vh;
 }
 .cam-stage {
   position: sticky;
