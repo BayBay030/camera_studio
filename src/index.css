@@ -188,6 +188,49 @@ main > section:first-child::after {
     #f7f4ee;
 }
 
+/* 相機堆疊（components/CameraStack.tsx） */
+.cam-stack {
+  height: 260vh;
+  background:
+    radial-gradient(900px 520px at 50% 40%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #eef1f5, #e4e8ee);
+}
+.cam-stack.is-static {
+  height: 80vh;
+}
+.cam-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.cam-stack.is-static .cam-stage {
+  height: 80vh;
+  position: relative;
+}
+.cam-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(520px 360px at 50% 50%, rgba(232, 184, 74, 0.22), transparent 70%);
+}
+.cam-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(clamp(150px, 19vw, 300px) * var(--cw, 1));
+  transform: translate(-50%, -50%);
+}
+.cam-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 14px 18px rgba(20, 30, 50, 0.22));
+}
+
 /* 每區不同的進場（初始狀態 + 顯示狀態成對） */
 .sm-hidden.sm-show {
   transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),

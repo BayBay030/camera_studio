@@ -18,6 +18,7 @@ import {
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { CameraBasicsSection } from './components/CameraBasicsSection';
+import { CameraStack } from './components/CameraStack';
 import {
   AspectRatioOption,
   ComposerDrawer,
@@ -494,6 +495,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Camera pile: scroll-driven vintage cameras */}
+        <CameraStack />
 
         {/* Section 01: Foundational Camera Basics (Shot Size & Camera Angle) */}
         <CameraBasicsSection
