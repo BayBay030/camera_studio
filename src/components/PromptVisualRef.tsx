@@ -13,6 +13,8 @@ const IMG = {
   chiaroscuro: '/src/assets/images/ref_chiaroscuro_1797103373272.jpg',
   shutter: '/src/assets/images/ref_shutter_drag_1797103374469.jpg',
   prism: '/src/assets/images/ref_prism_refraction_1797103373798.jpg',
+  leafLight: '/src/assets/images/light_dappled_leaf.jpg',
+  prismRainbow: '/src/assets/images/light_prism_rainbow.jpg',
   promist: '/src/assets/images/ref_black_promist_1797103686166.jpg',
   anamorphicMv: '/src/assets/images/style_anamorphic_mv_studio_1797111330940.jpg',
   wongKarWai: '/src/assets/images/style_wongkarwai_neon_studio_1797111330960.jpg',
@@ -247,6 +249,14 @@ const VISUAL_MAP: Record<string, VisualConfig> = {
   'light-soft-window': {
     src: IMG.jpStudio,
     caption: '大窗自然柔光 · 潔淨細膩階調',
+  },
+  'fx-dappled-shadow-light': {
+    src: IMG.leafLight,
+    caption: '斑駁樹影光斑 · 柔和過曝與葉影',
+  },
+  'fx-iridescent-prism-flare': {
+    src: IMG.prismRainbow,
+    caption: '彩虹稜鏡光斑 · 紙牆上的色散亮片',
   },
 
   // 05. MV FX
