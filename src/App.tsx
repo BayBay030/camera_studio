@@ -24,7 +24,7 @@ import {
   ComposerItem,
 } from './components/ComposerDrawer';
 import { CopyButton } from './components/CopyButton';
-import { FlapNumber } from './components/FlapNumber';
+import { ClockNumber } from './components/ClockNumber';
 import { FocalLengthLab } from './components/FocalLengthLab';
 import { HighTensionShowcase } from './components/HighTensionShowcase';
 import { LeftAnchorNav } from './components/LeftAnchorNav';
@@ -37,8 +37,6 @@ import {
   CameraPromptItem,
   CATEGORY_OPTIONS,
   FORMULA_TEMPLATES,
-  MOVEMENT_DIAGRAM_PATH,
-  MOVEMENT_KNOWLEDGE,
   PromptCategory,
   STYLE_PRESETS,
   StylePreset,
@@ -518,7 +516,7 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <div className="flex items-center gap-4 sm:gap-6">
-                  <FlapNumber value="03" tone="light" />
+                  <ClockNumber value="03" tone="light" />
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
                     <span className="sr-only">03. </span>鏡頭專用咒語詳細清單
                   </h2>
@@ -776,7 +774,7 @@ export default function App() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
               <div>
                 <div className="flex items-center gap-4 sm:gap-6">
-                  <FlapNumber value="04" tone="light" />
+                  <ClockNumber value="04" tone="light" />
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
                     <span className="sr-only">04. </span>咒語自由組合工作台
                   </h2>
@@ -954,7 +952,7 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <div className="flex items-center gap-4 sm:gap-6">
-                  <FlapNumber value="05" tone="light" />
+                  <ClockNumber value="05" tone="light" />
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
                     <span className="sr-only">05. </span>導演與 MV 風格預設套組
                   </h2>
@@ -1073,11 +1071,11 @@ export default function App() {
         </section>
 
         {/* Section 06: Golden Prompt Formulas Guide */}
-        <section id="guide" className="scroll-mt-16 py-16 border-b border-zinc-200 bg-[#F5F5F7]">
+        <section id="guide" className="scroll-mt-16 py-16 bg-[#F5F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
             <div className="mb-10">
               <div className="flex items-center gap-4 sm:gap-6">
-                <FlapNumber value="06" tone="light" />
+                <ClockNumber value="06" tone="light" />
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
                   <span className="sr-only">06. </span>攝影棚筆記・咒語黃金結構公式
                 </h2>
@@ -1123,70 +1121,10 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* Section 07: Camera Movement Knowledge */}
-        <section id="movements" className="scroll-mt-16 py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8">
-            <div className="mb-10">
-              <div className="flex items-center gap-4 sm:gap-6">
-                <FlapNumber value="07" tone="light" />
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
-                  <span className="sr-only">07. </span>運鏡基礎知識：六種攝影機動作
-                </h2>
-              </div>
-              <p className="text-sm text-zinc-600 mt-2 max-w-2xl">
-                看懂「機身移動」與「鏡頭轉動」的差別，下指令時才不會把橫移寫成搖攝。Dolly（前後推軌）已收錄在上方咒語清單的「緩慢軌道推進」，這裡不重複。
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <figure className="lg:col-span-5 lg:sticky lg:top-24 bg-white border border-zinc-200 rounded-2xl p-4 shadow-[0_8px_28px_rgba(24,24,27,0.06)]">
-                <img
-                  src={MOVEMENT_DIAGRAM_PATH}
-                  alt="攝影機六種運動示意圖：Dolly、Truck、Tilt、Pedestal、Pan、Roll"
-                  loading="lazy"
-                  className="w-full h-auto rounded-lg"
-                />
-                <figcaption className="mt-3 text-xs text-zinc-500">
-                  Camera Movements · 前後 Dolly／左右 Truck／上下 Pedestal 為機身位移；Pan、Tilt、Roll 為原地轉動。
-                </figcaption>
-              </figure>
-
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {MOVEMENT_KNOWLEDGE.map((mv) => (
-                  <article
-                    key={mv.id}
-                    className="bg-[#FAFAFA] border border-zinc-200 rounded-2xl p-5 flex flex-col justify-between gap-4"
-                  >
-                    <div>
-                      <div className="text-xs text-[#9C4B1F] font-mono font-medium">{mv.axisZh}</div>
-                      <h3 className="font-display text-lg font-semibold text-zinc-900 mt-1.5 tracking-tight">
-                        {mv.nameEn} · {mv.nameZh}
-                      </h3>
-                      <p className="text-sm text-zinc-600 leading-relaxed mt-2">{mv.descZh}</p>
-                      <div className="mt-3 bg-white border border-zinc-200 rounded-lg p-3 font-mono text-xs leading-relaxed text-zinc-800 select-all">
-                        <p className="line-clamp-3" title={mv.promptEn}>
-                          {mv.promptEn}
-                        </p>
-                      </div>
-                    </div>
-                    <CopyButton
-                      text={mv.promptEn}
-                      label="複製運鏡咒語"
-                      variant="secondary"
-                      className="w-full"
-                      onCopied={() => showToast(`已複製「${mv.nameEn}」`)}
-                    />
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Clean Minimal Footer */}
-      <footer className="bg-[#ffb3ca] text-zinc-900">
+      <footer className="bg-[#E3E6EB] text-zinc-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:pl-[112px] lg:pr-8 min-[1560px]:pl-8 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-8">
           {/* Left: tagline + declaration */}
           <div className="max-w-xl space-y-3">
@@ -1214,16 +1152,6 @@ export default function App() {
                 <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
               </svg>
               @blahbay____
-            </a>
-            <a
-              href="mailto:brenda.suitcase@gmail.com"
-              className="inline-flex items-center gap-2 hover:underline underline-offset-4"
-            >
-              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 4h16v16H4z" />
-                <path d="m22 6-10 7L2 6" />
-              </svg>
-              brenda.suitcase@gmail.com
             </a>
             <a
               href="https://bay-design-tools.vercel.app/"

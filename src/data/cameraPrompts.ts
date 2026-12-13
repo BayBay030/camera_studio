@@ -362,6 +362,66 @@ export const CAMERA_PROMPTS: CameraPromptItem[] = [
     pairingTipZh: '影片生成（Runway / Kling / Sora）極穩定的運鏡提示詞',
   },
   {
+    id: 'mov-truck',
+    category: 'movement',
+    categoryLabel: '運鏡角度',
+    useCases: ['cinema', 'mv'],
+    useCaseLabel: '電影 / MV',
+    titleZh: '橫移（Truck）',
+    descZh: '整台攝影機沿著與被攝者平行的方向左右移動，前景與背景錯位產生視差，常用於跟拍行走的人物或沿著街景橫向展開。',
+    promptEn: 'smooth lateral truck shot, camera sliding sideways parallel to the subject, strong foreground and background parallax, steady rail motion',
+    specTag: 'Truck',
+    pairingTipZh: '搭配「機身左右平移」說明，與搖攝（Pan）是不同動作，下指令時不要混用',
+  },
+  {
+    id: 'mov-pedestal',
+    category: 'movement',
+    categoryLabel: '運鏡角度',
+    useCases: ['cinema', 'mv'],
+    useCaseLabel: '電影 / MV',
+    titleZh: '升降（Pedestal）',
+    descZh: '攝影機本身垂直升高或降低、鏡頭角度保持不變，用來從腰際升到視線高度，或不改變構圖地揭露畫面上方與下方的空間。',
+    promptEn: 'pedestal up, camera rising vertically on a column while keeping a level horizon, smooth controlled lift revealing the space above',
+    specTag: 'Pedestal',
+    pairingTipZh: '與 Tilt 不同：Pedestal 是機身升降，Tilt 是鏡頭點頭，地平線不會傾斜',
+  },
+  {
+    id: 'mov-pan',
+    category: 'movement',
+    categoryLabel: '運鏡角度',
+    useCases: ['cinema', 'mv'],
+    useCaseLabel: '電影 / MV',
+    titleZh: '水平搖攝（Pan）',
+    descZh: '攝影機固定在原地，像轉頭一樣左右旋轉，用於從一個人看向另一個人，或在原地展開環境全景。',
+    promptEn: 'slow horizontal pan from left to right, camera pivoting on a fixed tripod head, gradually revealing the environment',
+    specTag: 'Pan',
+    pairingTipZh: '適合場景揭露與視線轉移，機位不動，與橫移（Truck）不同',
+  },
+  {
+    id: 'mov-tilt-vertical',
+    category: 'movement',
+    categoryLabel: '運鏡角度',
+    useCases: ['cinema', 'mv'],
+    useCaseLabel: '電影 / MV',
+    titleZh: '垂直搖攝（Tilt）',
+    descZh: '攝影機固定在原地，鏡頭向上或向下點頭，從腳尖掃到臉，或從天際線垂到地面，常用來展現人物與建築的尺度。',
+    promptEn: 'slow tilt up from boots to face, camera pivoting vertically on a fixed tripod head, revealing full body scale and stature',
+    specTag: 'Tilt',
+    pairingTipZh: '與荷蘭式傾斜（Dutch Angle）不同：Tilt 是上下轉動，Dutch 是地平線歪斜',
+  },
+  {
+    id: 'mov-roll',
+    category: 'movement',
+    categoryLabel: '運鏡角度',
+    useCases: ['cinema', 'mv'],
+    useCaseLabel: '電影 / MV',
+    titleZh: '滾轉（Roll）',
+    descZh: '攝影機繞著鏡頭前方的軸線順時針或逆時針旋轉，畫面的地平線會跟著轉動，帶來失衡、迷幻與夢境般的轉場感。',
+    promptEn: 'camera roll rotating clockwise around the lens axis, spinning horizon line, disorienting dreamlike twist, continuous smooth rotation',
+    specTag: 'Roll',
+    pairingTipZh: '運動中的旋轉；若只要靜態歪斜構圖請用荷蘭式傾斜（Dutch Angle）',
+  },
+  {
     id: 'mov-dutch-tilt',
     category: 'movement',
     categoryLabel: '運鏡角度',
@@ -567,6 +627,18 @@ export const CAMERA_PROMPTS: CameraPromptItem[] = [
     specTag: 'Prism Flare',
     pairingTipZh: '夢幻流行 MV、婚紗寫真、飾品與香氛廣告，也可當作疊圖光效素材',
   },
+  {
+    id: 'light-bokeh-spots',
+    category: 'lighting',
+    categoryLabel: '光影色調',
+    useCases: ['photography', 'mv', 'cinema'],
+    useCaseLabel: '攝影 / MV / 電影',
+    titleZh: '柔焦圓形光斑（Layered Bokeh Light）',
+    descZh: '淺米白牆面上，大小不一的圓形散景光斑互相疊合，帶一點暖色漏光與柔和暈散，留白多、質感安靜，適合當背景或疊圖光效。',
+    promptEn: 'minimalist off-white wall backdrop, abstract soft round bokeh light circles overlapping in layers, subtle warm light leaks, gentle halation bloom, soft diffused overcast light, fine analog film grain, airy negative space, wide horizontal composition',
+    specTag: 'Bokeh Spots',
+    pairingTipZh: '想要彩虹色可再疊加「彩虹稜鏡光斑」，想要葉影邊緣可疊加「斑駁樹影光斑」',
+  },
 
   // 05. MV 拍攝視覺特效 (MV Stylization & Optical FX)
   {
@@ -748,61 +820,6 @@ export const CAMERA_PROMPTS: CameraPromptItem[] = [
     promptEn: 'heavy out-of-focus foreground blur bokeh framing the edge of lens, shooting past blurred foreground leaves or glass, layered cinematic depth',
     specTag: 'FG Bokeh',
     pairingTipZh: '搭配 85mm 大光圈或偷窺視角使用，畫面立刻多一層立體空間感',
-  },
-];
-
-export interface MovementKnowledge {
-  id: string;
-  nameEn: string;
-  nameZh: string;
-  axisZh: string;
-  descZh: string;
-  promptEn: string;
-}
-
-export const MOVEMENT_DIAGRAM_PATH = '/src/assets/images/camera_movements_diagram.jpg';
-
-/** Dolly（前後推軌）已收錄於咒語清單「緩慢軌道推進」，Dutch Angle 為靜態傾斜構圖，這裡不重複 */
-export const MOVEMENT_KNOWLEDGE: MovementKnowledge[] = [
-  {
-    id: 'know-truck',
-    nameEn: 'Truck',
-    nameZh: '橫移',
-    axisZh: '機身左右平移',
-    descZh: '整台攝影機沿著與被攝者平行的方向左右移動，前景與背景錯位產生視差，常用於跟拍行走的人物或沿著街景橫向展開。',
-    promptEn: 'smooth lateral truck shot, camera sliding sideways parallel to the subject, strong foreground and background parallax, steady rail motion',
-  },
-  {
-    id: 'know-pedestal',
-    nameEn: 'Pedestal',
-    nameZh: '升降',
-    axisZh: '機身垂直升降',
-    descZh: '攝影機本身垂直升高或降低、鏡頭角度保持不變，用來從腰際升到視線高度，或不改變構圖地揭露畫面上方與下方的空間。',
-    promptEn: 'pedestal up, camera rising vertically on a column while keeping a level horizon, smooth controlled lift revealing the space above',
-  },
-  {
-    id: 'know-pan',
-    nameEn: 'Pan',
-    nameZh: '水平搖攝',
-    axisZh: '機身不動，鏡頭左右轉',
-    descZh: '攝影機固定在原地，像轉頭一樣左右旋轉，用於從一個人看向另一個人，或在原地展開環境全景。',
-    promptEn: 'slow horizontal pan from left to right, camera pivoting on a fixed tripod head, gradually revealing the environment',
-  },
-  {
-    id: 'know-tilt',
-    nameEn: 'Tilt',
-    nameZh: '垂直搖攝（俯仰）',
-    axisZh: '機身不動，鏡頭上下轉',
-    descZh: '攝影機固定在原地，鏡頭向上或向下點頭，從腳尖掃到臉，或從天際線垂到地面，常用來展現人物與建築的尺度。',
-    promptEn: 'slow tilt up from boots to face, camera pivoting vertically on a fixed tripod head, revealing full body scale and stature',
-  },
-  {
-    id: 'know-roll',
-    nameEn: 'Roll',
-    nameZh: '滾轉',
-    axisZh: '以鏡頭光軸為中心旋轉',
-    descZh: '攝影機繞著鏡頭前方的軸線順時針或逆時針旋轉，畫面的地平線會跟著轉動，帶來失衡、迷幻與夢境般的轉場感。',
-    promptEn: 'camera roll rotating clockwise around the lens axis, spinning horizon line, disorienting dreamlike twist, continuous smooth rotation',
   },
 ];
 

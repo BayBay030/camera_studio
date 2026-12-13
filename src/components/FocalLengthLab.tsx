@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { FlapNumber } from './FlapNumber';
+import { ClockNumber } from './ClockNumber';
 import {
   FOCAL_COMPARISONS,
   FocalComparisonItem,
@@ -139,7 +139,7 @@ export function FocalLengthLab({
               OPTICAL CALIBRATION BENCH · FULL-WIDTH BAY (3X3)
             </div>
             <div className="flex items-center gap-4 sm:gap-6">
-              <FlapNumber value="02" tone="dark" />
+              <ClockNumber value="02" tone="dark" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 <span className="sr-only">02. </span>鏡頭焦段實測對照（BAY 3X3 攝影棚實驗）
               </h2>

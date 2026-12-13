@@ -10,7 +10,7 @@ import {
 } from '../data/cameraPrompts';
 import { ComposerItem } from './ComposerDrawer';
 import { CopyButton } from './CopyButton';
-import { FlapNumber } from './FlapNumber';
+import { ClockNumber } from './ClockNumber';
 
 interface CameraBasicsSectionProps {
   composerIds: string[];
@@ -88,7 +88,7 @@ export function CameraBasicsSection({
               FOUNDATIONAL CAMERA WORK · 鏡位基礎優先原則
             </p>
             <div className="flex items-center gap-4 sm:gap-6">
-              <FlapNumber value="01" tone="light" />
+              <ClockNumber value="01" tone="light" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 tracking-tight">
                 <span className="sr-only">01. </span>鏡位基礎區：Shot Size 景別 × Camera Angle
               </h2>
@@ -190,7 +190,7 @@ export function CameraBasicsSection({
 
                 {/* Companion Standalone Wide Shot Reference Photo */}
                 <div className="bg-[#FAFAFA] border border-zinc-200 rounded-2xl overflow-hidden">
-                  <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
+                  <div className="flex flex-col">
                     <button
                       type="button"
                       onClick={() =>
@@ -210,7 +210,7 @@ export function CameraBasicsSection({
                           },
                         })
                       }
-                      className="sm:col-span-5 group relative aspect-square bg-zinc-100 overflow-hidden block text-left cursor-pointer border-b sm:border-b-0 sm:border-r border-zinc-200"
+                      className="group relative w-full aspect-[16/8] max-h-60 bg-zinc-100 overflow-hidden block text-left cursor-pointer border-b border-zinc-200"
                     >
                       {!failedImgs['wide-shot-ref'] ? (
                         <img
@@ -234,7 +234,7 @@ export function CameraBasicsSection({
                       </div>
                     </button>
 
-                    <div className="sm:col-span-7 p-4 flex flex-col justify-between gap-3">
+                    <div className="p-4 flex flex-col justify-between gap-3">
                       <div>
                         <div className="text-[11px] font-mono text-[#9C4B1F] font-medium">
                           WIDE SHOT EXAMPLE · 獨立實拍對照
